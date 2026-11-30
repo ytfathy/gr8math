@@ -312,6 +312,17 @@ table.rt{width:100%;border-collapse:separate;border-spacing:0;background:var(--c
 .modal .bigstars s.on{color:var(--gold)}
 .modal .bigstars s:nth-child(2){animation-delay:.2s}.modal .bigstars s:nth-child(3){animation-delay:.4s}
 @keyframes starIn{from{opacity:0;transform:scale(.2) rotate(-90deg)}to{opacity:1;transform:none}}
+.testbtn{margin-top:12px}
+.tsel{text-align:start;display:grid;gap:10px;margin:12px 0}
+.tsel fieldset{border:2px solid var(--line, #dfe3ee);border-radius:14px;padding:8px 12px 10px;margin:0}
+.tsel legend{font-weight:800;padding:0 6px}
+.tsel label{display:flex;gap:8px;align-items:center;padding:6px 2px;cursor:pointer;line-height:1.3}
+.tsel input{width:20px;height:20px;flex:none}
+.tnum{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:700}
+.tests{margin-top:28px}
+.tlist{display:grid;gap:10px}
+.trow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:12px 14px}
+.trow .sp{flex:1}
 .modal .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
 .lightbox .box{max-width:min(920px,96vw);padding:14px;box-shadow:none}
 .lightbox img{max-width:100%;height:auto}
@@ -398,6 +409,7 @@ footer img{width:34px;height:34px}
           <input id="nameIn" autocomplete="off" maxlength="60" data-tp="namePh" placeholder="Type your name">
           <button class="btn gold" type="submit" id="startBtn" data-t="start">Start expedition →</button>
         </form>
+        <button class="btn ghost testbtn" id="testBtn" type="button" data-t="testBtn">📝 Test myself</button>
       </div>
       <aside class="dash" aria-label="Overall progress">
         <h3 data-t="overall">Overall progress</h3>
@@ -426,6 +438,7 @@ footer img{width:34px;height:34px}
       <div class="route" id="route"></div>
     </div>
     <div class="qpanel" role="tabpanel" id="qpanel-soon" hidden></div>
+    <section class="tests" id="testsBox" hidden></section>
 
     <div class="info">
       <div class="panel">
@@ -1005,9 +1018,9 @@ window.UNITS = [
 
   // ---------- i18n (UI chrome only; questions stay in source English) ----------
   const T = {
-    en: { sub: "Grade 8 Math", report: "Report", logout: "Logout", eyebrow: `${TOTAL} questions · ${UNITS.length} stations · 5 sources`, quarter: (n) => `Quarter ${n}`, qStations: (n) => `${n} stations`, soonTag: "Coming soon", soonTitle: (n) => `Quarter ${n} is on its way`, soonP: "New stations, questions and challenges for this quarter are being prepared. Your progress in Quarter 1 is saved and waiting for you.", backQ1: "Go to Quarter 1 →", lede: "Travel through six stations — equations, applying equations, slope, functions, proportional relationships and number of solutions. Every question is checked instantly, and your report builds as you go.", nameLbl: "Student name (shown on your report)", namePh: "Type your name", start: "Start expedition →", cont: "Continue expedition →", overall: "Overall progress", complete: "complete", score: "Score", accuracy: "Accuracy", best: "Best streak", route: "The route", routeP: "Pick any station. Inside a station you answer in order — no skipping — and each answer is locked once checked.", howTitle: "How scoring works", srcTitle: "Source coverage", flags: "Items flagged for teacher review", map: "Map", correct: "Correct", unanswered: "Unanswered", station: "This station", answered: "answered", keys: "Controls", perf: "Student performance report", copy: "Copy report", retryAll: "Retry incorrect", byStation: "By station", toReview: "To review", toReviewP: "Questions currently marked incorrect, with the correct answer.", reset: "Reset all progress", close: "Close", begin: "Begin", resume: "Continue", review: "Review", retry: "Retry incorrect", questions: "questions", pages: "Source pages", qOf: (a, b) => `Question ${a} of ${b}`, check: "Check answer", next: "Next question →", finish: "Finish station ✓", right: "Correct!", wrong: "Not quite.", ca: "Correct answer:", yours: "Your answer:", notSimplest: "Same value, but the question asks for an integer or a fraction in simplest form.", unreadable: "Enter an integer or a fraction such as -5/9.", notSI: "Write your equation in the form y = mx + b, e.g. y = 3/4x − 2 (or x = c for a vertical line).", plotHint: "Select two different points on the grid.", sysHint: "Draw both lines (2 points each) and type the solution.", plotTip: "Plot two points and they connect into your line. Tap a point to remove it, or drag it to move it.", undo: "↶ Undo", learnVideo: "▶ Learn by video", howMany: "How many solutions does the system of equations have?", nsol0: "no solution", nsol1: "one solution", nsol2: "infinitely many solutions", nsolLbl: "Number of solutions", sysHintN: "Draw both lines (2 points each) and choose the number of solutions.", pairHint: "Type both numbers of the solution (x, y).", termFmt: "Write your answer as one term, like 5w or −3w.", lineN: (n) => `Line ${n}`, solIs: "The solution is", slopeOk: "Your slope is right, but the y-intercept is not.", interceptOk: "Your y-intercept is right, but the slope is not.", clearPts: "Clear points", addPt: "Add point", ptsSel: (n) => `${n} of 2 points selected`, never: "Never equal (no solution)", always: "Always equal (infinitely many)", orType: "or type a number", pickOne: "Choose an answer first.", fillAll: "Fill in every box first.", src: "Source p.", flagTag: "Teacher note", stationDone: "Station complete!", allDone: "Expedition complete!", backMap: "Back to map", seeReport: "See report", notAttempted: "Not attempted", resetQ: "Reset all progress?", resetP: "This clears every answer, XP and badge saved in this browser. This cannot be undone.", cancel: "Cancel", confirm: "Yes, reset", copied: "Report copied to clipboard", copyFail: "Copy blocked — select the report and copy manually", boss: "Mixed Review", bossP: "Unlocks when every question has been answered. Retry everything you missed, across all stations.", bossLocked: (n) => `${n} questions left to unlock`, bossNone: "Nothing to review — perfect!", firstTry: "First-try accuracy", completion: "Completion", xp: "XP earned", student: "Student", noMiss: "No incorrect answers right now.", date: "Generated", unit: "Station", noName: "Unnamed student", saved: "Progress is saved in this browser only.", namePrompt: "Add your name so it appears on the report.", enterHint: "Enter = check / next", kbdTip: "<b>Enter</b> checks your answer, then moves on. <b>1–4</b> choose options. Tap a graph to enlarge it.", resultLine: (c, t, a) => `${c} of ${t} correct · accuracy ${a}`,
+    en: { sub: "Grade 8 Math", report: "Report", logout: "Logout", eyebrow: `${TOTAL} questions · ${UNITS.length} stations · 5 sources`, quarter: (n) => `Quarter ${n}`, qStations: (n) => `${n} stations`, soonTag: "Coming soon", soonTitle: (n) => `Quarter ${n} is on its way`, soonP: "New stations, questions and challenges for this quarter are being prepared. Your progress in Quarter 1 is saved and waiting for you.", backQ1: "Go to Quarter 1 →", lede: "Travel through six stations — equations, applying equations, slope, functions, proportional relationships and number of solutions. Every question is checked instantly, and your report builds as you go.", nameLbl: "Student name (shown on your report)", namePh: "Type your name", start: "Start expedition →", cont: "Continue expedition →", overall: "Overall progress", complete: "complete", score: "Score", accuracy: "Accuracy", best: "Best streak", route: "The route", routeP: "Pick any station. Inside a station you answer in order — no skipping — and each answer is locked once checked.", howTitle: "How scoring works", srcTitle: "Source coverage", flags: "Items flagged for teacher review", map: "Map", correct: "Correct", unanswered: "Unanswered", station: "This station", answered: "answered", keys: "Controls", perf: "Student performance report", copy: "Copy report", retryAll: "Retry incorrect", byStation: "By station", toReview: "To review", toReviewP: "Questions currently marked incorrect, with the correct answer.", reset: "Reset all progress", close: "Close", begin: "Begin", resume: "Continue", review: "Review", retry: "Retry incorrect", questions: "questions", pages: "Source pages", qOf: (a, b) => `Question ${a} of ${b}`, check: "Check answer", next: "Next question →", finish: "Finish station ✓", right: "Correct!", wrong: "Not quite.", ca: "Correct answer:", yours: "Your answer:", notSimplest: "Same value, but the question asks for an integer or a fraction in simplest form.", unreadable: "Enter an integer or a fraction such as -5/9.", notSI: "Write your equation in the form y = mx + b, e.g. y = 3/4x − 2 (or x = c for a vertical line).", plotHint: "Select two different points on the grid.", sysHint: "Draw both lines (2 points each) and type the solution.", plotTip: "Plot two points and they connect into your line. Tap a point to remove it, or drag it to move it.", undo: "↶ Undo", learnVideo: "▶ Learn by video", howMany: "How many solutions does the system of equations have?", nsol0: "no solution", nsol1: "one solution", nsol2: "infinitely many solutions", nsolLbl: "Number of solutions", sysHintN: "Draw both lines (2 points each) and choose the number of solutions.", pairHint: "Type both numbers of the solution (x, y).", termFmt: "Write your answer as one term, like 5w or −3w.", testBtn: "📝 Test myself", testT: "Test myself", testPick: "Choose the lessons and how many questions you want.", testN: "Number of questions", testMax: (n) => `(up to ${n})`, testStart: "Start test →", testNoLesson: "Choose at least one lesson.", testBadN: (n) => `Choose a number from 1 to ${n}.`, testName: (n) => `Test #${n}`, myTests: "My tests", testNote: "Your tests are saved in this browser. They don’t change your lesson progress.", testDoneT: "Test finished!", testAgain: "New test", del: "Delete", delTest: "Delete this test? This can’t be undone.", lessonsL: "lessons", lineN: (n) => `Line ${n}`, solIs: "The solution is", slopeOk: "Your slope is right, but the y-intercept is not.", interceptOk: "Your y-intercept is right, but the slope is not.", clearPts: "Clear points", addPt: "Add point", ptsSel: (n) => `${n} of 2 points selected`, never: "Never equal (no solution)", always: "Always equal (infinitely many)", orType: "or type a number", pickOne: "Choose an answer first.", fillAll: "Fill in every box first.", src: "Source p.", flagTag: "Teacher note", stationDone: "Station complete!", allDone: "Expedition complete!", backMap: "Back to map", seeReport: "See report", notAttempted: "Not attempted", resetQ: "Reset all progress?", resetP: "This clears every answer, XP and badge saved in this browser. This cannot be undone.", cancel: "Cancel", confirm: "Yes, reset", copied: "Report copied to clipboard", copyFail: "Copy blocked — select the report and copy manually", boss: "Mixed Review", bossP: "Unlocks when every question has been answered. Retry everything you missed, across all stations.", bossLocked: (n) => `${n} questions left to unlock`, bossNone: "Nothing to review — perfect!", firstTry: "First-try accuracy", completion: "Completion", xp: "XP earned", student: "Student", noMiss: "No incorrect answers right now.", date: "Generated", unit: "Station", noName: "Unnamed student", saved: "Progress is saved in this browser only.", namePrompt: "Add your name so it appears on the report.", enterHint: "Enter = check / next", kbdTip: "<b>Enter</b> checks your answer, then moves on. <b>1–4</b> choose options. Tap a graph to enlarge it.", resultLine: (c, t, a) => `${c} of ${t} correct · accuracy ${a}`,
       how: ["<b>Accuracy</b> = correct ÷ answered × 100 (shown as “—” until you answer).", `<b>Completion</b> = answered ÷ ${TOTAL} × 100.`, "Each answer is checked once and then locked. Unanswered questions never count as correct.", "Fractions must be simplified: <code>-5/9</code> ✓, <code>-10/18</code> ✗. Equations as <code>y = mx + b</code>.", "<b>XP</b>: +10 first-try correct, +5 correct on a retry, +2 bonus per answer while your streak is 3 or more.", "Stars per station: ★★★ 90%+, ★★ 70%+, ★ 50%+."] },
-    ar: { sub: "رياضيات الصف الثامن", report: "التقرير", logout: "خروج", eyebrow: `${TOTAL} سؤالًا · ${UNITS.length} محطة · 5 مصادر`, quarter: (n) => `الربع ${["", "الأول", "الثاني", "الثالث", "الرابع"][n]}`, qStations: (n) => `${n} محطات`, soonTag: "قريبًا", soonTitle: (n) => `الربع ${["", "الأول", "الثاني", "الثالث", "الرابع"][n]} قادم قريبًا`, soonP: "نجهّز محطات وأسئلة وتحديات جديدة لهذا الربع. تقدّمك في الربع الأول محفوظ وفي انتظارك.", backQ1: "انتقل إلى الربع الأول ←", lede: "انطلق عبر ست محطات: المعادلات وتطبيقاتها، والميل، والدوال، والعلاقات التناسبية، وعدد الحلول. يُصحَّح كل سؤال فورًا ويُبنى تقريرك أثناء الحل.", nameLbl: "اسم الطالب (يظهر في التقرير)", namePh: "اكتب اسمك", start: "ابدأ الرحلة ←", cont: "تابع الرحلة ←", overall: "التقدم العام", complete: "مكتمل", score: "الدرجة", accuracy: "الدقة", best: "أفضل سلسلة", route: "المسار", routeP: "اختر أي محطة. داخل المحطة تجيب بالترتيب دون تخطٍّ، ويُقفل كل جواب بعد التحقق منه.", howTitle: "طريقة احتساب الدرجات", srcTitle: "تغطية المصدر", flags: "أسئلة تحتاج مراجعة المعلم", map: "الخريطة", correct: "صحيح", unanswered: "بدون إجابة", station: "هذه المحطة", answered: "تمت الإجابة", keys: "التحكم", perf: "تقرير أداء الطالب", copy: "نسخ التقرير", retryAll: "إعادة الأخطاء", byStation: "حسب المحطة", toReview: "للمراجعة", toReviewP: "الأسئلة المصنفة حاليًا كإجابات خاطئة مع الإجابة الصحيحة.", reset: "مسح كل التقدم", close: "إغلاق", begin: "ابدأ", resume: "تابع", review: "مراجعة", retry: "إعادة الأخطاء", questions: "سؤالًا", pages: "صفحات المصدر", qOf: (a, b) => `السؤال ${a} من ${b}`, check: "تحقق من الإجابة", next: "السؤال التالي ←", finish: "إنهاء المحطة ✓", right: "إجابة صحيحة!", wrong: "ليست صحيحة.", ca: "الإجابة الصحيحة:", yours: "إجابتك:", notSimplest: "القيمة نفسها، لكن المطلوب عدد صحيح أو كسر في أبسط صورة.", unreadable: "اكتب عددًا صحيحًا أو كسرًا مثل ‎-5/9.", notSI: "اكتب المعادلة بالصورة y = mx + b (أو x = c للخط الرأسي).", plotHint: "اختر نقطتين مختلفتين على الشبكة.", sysHint: "ارسم المستقيمين (نقطتان لكل مستقيم) واكتب الحل.", plotTip: "حدّد نقطتين وسيتصلان ليكوّنا المستقيم. اضغط على نقطة لحذفها أو اسحبها لتحريكها.", undo: "↶ تراجع", learnVideo: "▶ تعلّم بالفيديو", howMany: "كم عدد حلول نظام المعادلات؟", nsol0: "لا يوجد حل", nsol1: "حل واحد", nsol2: "عدد لا نهائي من الحلول", nsolLbl: "عدد الحلول", sysHintN: "ارسم المستقيمين (نقطتان لكل مستقيم) واختر عدد الحلول.", pairHint: "اكتب العددين في الحل (x, y).", termFmt: "اكتب إجابتك كحد واحد، مثل 5w أو −3w.", lineN: (n) => `المستقيم ${n}`, solIs: "الحل هو", slopeOk: "الميل صحيح، لكن المقطع الصادي غير صحيح.", interceptOk: "المقطع الصادي صحيح، لكن الميل غير صحيح.", clearPts: "مسح النقاط", addPt: "إضافة نقطة", ptsSel: (n) => `تم اختيار ${n} من 2`, never: "لا يتساويان أبدًا (لا يوجد حل)", always: "متساويان دائمًا (عدد لا نهائي)", orType: "أو اكتب عددًا", pickOne: "اختر إجابة أولًا.", fillAll: "املأ كل الخانات أولًا.", src: "المصدر ص.", flagTag: "ملاحظة للمعلم", stationDone: "اكتملت المحطة!", allDone: "اكتملت الرحلة!", backMap: "العودة للخريطة", seeReport: "عرض التقرير", notAttempted: "لم يبدأ", resetQ: "مسح كل التقدم؟", resetP: "سيُحذف كل ما حُفظ في هذا المتصفح من إجابات ونقاط وشارات، ولا يمكن التراجع.", cancel: "إلغاء", confirm: "نعم، امسح", copied: "تم نسخ التقرير", copyFail: "تعذر النسخ — حدّد التقرير وانسخه يدويًا", boss: "مراجعة شاملة", bossP: "تُفتح بعد الإجابة عن كل الأسئلة. أعد كل ما أخطأت فيه من جميع المحطات.", bossLocked: (n) => `باقي ${n} سؤالًا للفتح`, bossNone: "لا توجد أخطاء — ممتاز!", firstTry: "دقة المحاولة الأولى", completion: "الإنجاز", xp: "النقاط", student: "الطالب", noMiss: "لا توجد إجابات خاطئة حاليًا.", date: "تاريخ الإنشاء", unit: "المحطة", noName: "طالب بدون اسم", saved: "يُحفظ التقدم في هذا المتصفح فقط.", namePrompt: "أضف اسمك ليظهر في التقرير.", enterHint: "Enter = تحقق / التالي", kbdTip: "<b>Enter</b> للتحقق ثم الانتقال. <b>1–4</b> لاختيار الإجابة. اضغط على الرسم لتكبيره.", resultLine: (c, t, a) => `${c} من ${t} صحيحة · الدقة ${a}`,
+    ar: { sub: "رياضيات الصف الثامن", report: "التقرير", logout: "خروج", eyebrow: `${TOTAL} سؤالًا · ${UNITS.length} محطة · 5 مصادر`, quarter: (n) => `الربع ${["", "الأول", "الثاني", "الثالث", "الرابع"][n]}`, qStations: (n) => `${n} محطات`, soonTag: "قريبًا", soonTitle: (n) => `الربع ${["", "الأول", "الثاني", "الثالث", "الرابع"][n]} قادم قريبًا`, soonP: "نجهّز محطات وأسئلة وتحديات جديدة لهذا الربع. تقدّمك في الربع الأول محفوظ وفي انتظارك.", backQ1: "انتقل إلى الربع الأول ←", lede: "انطلق عبر ست محطات: المعادلات وتطبيقاتها، والميل، والدوال، والعلاقات التناسبية، وعدد الحلول. يُصحَّح كل سؤال فورًا ويُبنى تقريرك أثناء الحل.", nameLbl: "اسم الطالب (يظهر في التقرير)", namePh: "اكتب اسمك", start: "ابدأ الرحلة ←", cont: "تابع الرحلة ←", overall: "التقدم العام", complete: "مكتمل", score: "الدرجة", accuracy: "الدقة", best: "أفضل سلسلة", route: "المسار", routeP: "اختر أي محطة. داخل المحطة تجيب بالترتيب دون تخطٍّ، ويُقفل كل جواب بعد التحقق منه.", howTitle: "طريقة احتساب الدرجات", srcTitle: "تغطية المصدر", flags: "أسئلة تحتاج مراجعة المعلم", map: "الخريطة", correct: "صحيح", unanswered: "بدون إجابة", station: "هذه المحطة", answered: "تمت الإجابة", keys: "التحكم", perf: "تقرير أداء الطالب", copy: "نسخ التقرير", retryAll: "إعادة الأخطاء", byStation: "حسب المحطة", toReview: "للمراجعة", toReviewP: "الأسئلة المصنفة حاليًا كإجابات خاطئة مع الإجابة الصحيحة.", reset: "مسح كل التقدم", close: "إغلاق", begin: "ابدأ", resume: "تابع", review: "مراجعة", retry: "إعادة الأخطاء", questions: "سؤالًا", pages: "صفحات المصدر", qOf: (a, b) => `السؤال ${a} من ${b}`, check: "تحقق من الإجابة", next: "السؤال التالي ←", finish: "إنهاء المحطة ✓", right: "إجابة صحيحة!", wrong: "ليست صحيحة.", ca: "الإجابة الصحيحة:", yours: "إجابتك:", notSimplest: "القيمة نفسها، لكن المطلوب عدد صحيح أو كسر في أبسط صورة.", unreadable: "اكتب عددًا صحيحًا أو كسرًا مثل ‎-5/9.", notSI: "اكتب المعادلة بالصورة y = mx + b (أو x = c للخط الرأسي).", plotHint: "اختر نقطتين مختلفتين على الشبكة.", sysHint: "ارسم المستقيمين (نقطتان لكل مستقيم) واكتب الحل.", plotTip: "حدّد نقطتين وسيتصلان ليكوّنا المستقيم. اضغط على نقطة لحذفها أو اسحبها لتحريكها.", undo: "↶ تراجع", learnVideo: "▶ تعلّم بالفيديو", howMany: "كم عدد حلول نظام المعادلات؟", nsol0: "لا يوجد حل", nsol1: "حل واحد", nsol2: "عدد لا نهائي من الحلول", nsolLbl: "عدد الحلول", sysHintN: "ارسم المستقيمين (نقطتان لكل مستقيم) واختر عدد الحلول.", pairHint: "اكتب العددين في الحل (x, y).", termFmt: "اكتب إجابتك كحد واحد، مثل 5w أو −3w.", testBtn: "📝 اختبر نفسك", testT: "اختبر نفسك", testPick: "اختر الدروس وعدد الأسئلة التي تريدها.", testN: "عدد الأسئلة", testMax: (n) => `(حتى ${n})`, testStart: "ابدأ الاختبار ←", testNoLesson: "اختر درسًا واحدًا على الأقل.", testBadN: (n) => `اختر عددًا من 1 إلى ${n}.`, testName: (n) => `اختبار رقم ${n}`, myTests: "اختباراتي", testNote: "اختباراتك محفوظة في هذا المتصفح، ولا تغيّر تقدّمك في الدروس.", testDoneT: "انتهى الاختبار!", testAgain: "اختبار جديد", del: "حذف", delTest: "حذف هذا الاختبار؟ لا يمكن التراجع.", lessonsL: "الدروس", lineN: (n) => `المستقيم ${n}`, solIs: "الحل هو", slopeOk: "الميل صحيح، لكن المقطع الصادي غير صحيح.", interceptOk: "المقطع الصادي صحيح، لكن الميل غير صحيح.", clearPts: "مسح النقاط", addPt: "إضافة نقطة", ptsSel: (n) => `تم اختيار ${n} من 2`, never: "لا يتساويان أبدًا (لا يوجد حل)", always: "متساويان دائمًا (عدد لا نهائي)", orType: "أو اكتب عددًا", pickOne: "اختر إجابة أولًا.", fillAll: "املأ كل الخانات أولًا.", src: "المصدر ص.", flagTag: "ملاحظة للمعلم", stationDone: "اكتملت المحطة!", allDone: "اكتملت الرحلة!", backMap: "العودة للخريطة", seeReport: "عرض التقرير", notAttempted: "لم يبدأ", resetQ: "مسح كل التقدم؟", resetP: "سيُحذف كل ما حُفظ في هذا المتصفح من إجابات ونقاط وشارات، ولا يمكن التراجع.", cancel: "إلغاء", confirm: "نعم، امسح", copied: "تم نسخ التقرير", copyFail: "تعذر النسخ — حدّد التقرير وانسخه يدويًا", boss: "مراجعة شاملة", bossP: "تُفتح بعد الإجابة عن كل الأسئلة. أعد كل ما أخطأت فيه من جميع المحطات.", bossLocked: (n) => `باقي ${n} سؤالًا للفتح`, bossNone: "لا توجد أخطاء — ممتاز!", firstTry: "دقة المحاولة الأولى", completion: "الإنجاز", xp: "النقاط", student: "الطالب", noMiss: "لا توجد إجابات خاطئة حاليًا.", date: "تاريخ الإنشاء", unit: "المحطة", noName: "طالب بدون اسم", saved: "يُحفظ التقدم في هذا المتصفح فقط.", namePrompt: "أضف اسمك ليظهر في التقرير.", enterHint: "Enter = تحقق / التالي", kbdTip: "<b>Enter</b> للتحقق ثم الانتقال. <b>1–4</b> لاختيار الإجابة. اضغط على الرسم لتكبيره.", resultLine: (c, t, a) => `${c} من ${t} صحيحة · الدقة ${a}`,
       how: ["<b>الدقة</b> = الإجابات الصحيحة ÷ الأسئلة المُجابة × 100.", `<b>الإنجاز</b> = الأسئلة المُجابة ÷ ${TOTAL} × 100.`, "يُصحَّح كل سؤال مرة واحدة ثم يُقفل، ولا يُحتسب السؤال غير المُجاب صحيحًا.", "يجب تبسيط الكسور: <code>-5/9</code> ✓ و<code>-10/18</code> ✗. والمعادلات بالصورة <code>y = mx + b</code>.", "<b>النقاط</b>: ‎+10 للإجابة الصحيحة من أول محاولة، ‎+5 عند الإعادة، و‎+2 مكافأة عند سلسلة 3 أو أكثر.", "النجوم: ★★★ ‏90%+ و★★ ‏70%+ و★ ‏50%+."] }
   };
   const BADGES = [
@@ -1021,17 +1034,17 @@ window.UNITS = [
 
   // ---------- state ----------
   const KEY = "iee-g8q1-ep1-v1";
-  const fresh = () => ({ name: "", lang: "en", ans: {}, xp: 0, streak: 0, best: 0, badges: [], qtab: 1 });
+  const fresh = () => ({ name: "", lang: "en", ans: {}, xp: 0, streak: 0, best: 0, badges: [], qtab: 1, tests: [] });
   let S = fresh();
   try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(fresh(), JSON.parse(raw)); } catch (e) { /* storage unavailable: session only */ }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
   const t = (k, ...a) => { const v = T[S.lang][k]; return typeof v === "function" ? v(...a) : v; };
 
   // ---------- metrics (explicit formulas) ----------
-  function metrics(list) {
+  function metrics(list, store) {
     let answered = 0, correct = 0, firstRight = 0, firstAnswered = 0;
     list.forEach((q) => {
-      const a = S.ans[q.id]; if (!a) return;
+      const a = (store || S.ans)[q.id]; if (!a) return;
       if (a.firstStatus) { firstAnswered++; if (a.firstStatus === "right") firstRight++; }
       if (a.status) { answered++; if (a.status === "right") correct++; }
     });
@@ -1104,6 +1117,7 @@ window.UNITS = [
   function route() {
     const h = (location.hash || "").slice(1);
     if (h === "report") { renderReport(); show("report"); }
+    else if (h.startsWith("test-")) openTest(h.slice(5));
     else if ((h.startsWith("station-") && byUnit[h.slice(8)]) || h === "review-all") openUnit(h === "review-all" ? "all" : h.slice(8), true);
     else { renderHome(); show("home"); }
   }
@@ -1137,6 +1151,7 @@ window.UNITS = [
     $("#badges").innerHTML = BADGES.map((b) => `<span class="badge ${S.badges.includes(b.id) ? "got" : ""}" title="${b[S.lang]}"><span aria-hidden="true">${b.icon}</span>${b[S.lang]}</span>`).join("");
 
     renderQuarters();
+    renderTests();
     const r = $("#route"); r.innerHTML = "";
     qUnits([1, 2, 3, 4].includes(S.qtab) ? S.qtab : 1).forEach((u) => {
       const list = byUnit[u.id], mm = metrics(list), st = starsFor(mm);
@@ -1168,8 +1183,8 @@ window.UNITS = [
     $("#howList").innerHTML = t("how").map((x) => `<li>${x}</li>`).join("");
     const flagged = QS.filter((q) => q.flag);
     $("#srcP").innerHTML = S.lang === "ar"
-      ? `<b>${TOTAL}</b> سؤالًا من 4 مصادر: التدريب الإضافي 1 (76 سؤالًا، 66 صفحة)، وورقة L3.3 تطبيقات المعادلات الخطية (10 أسئلة)، ومراجعة IXL رقم 2 (40 سؤالًا)، وواجب الربع الثاني (49 سؤالًا)، بالإضافة إلى 350 سؤال تدريب بأسلوب مهارات IXL ‏GG.2 وGG.4 وGG.8 وGG.10 وGG.12 وL.4 (الصف الثامن) وC.10 (الجبر 1)، 50 سؤالًا لكل مهارة. كل سؤال يحمل مصدره ورقمه الأصلي. لا تحتوي المصادر على مفتاح إجابات؛ لذا حُسبت الإجابات رياضيًا وتم التحقق منها. ${t("saved")}`
-      : `<b>${TOTAL}</b> questions from 4 sources: Quarter 1 Extra Practice 1 (76 items, 66 scanned pages), the L3.3 Applying Linear Equations worksheet (10 items), G8 IXL Quiz Review 2 (40 items) and the Quarter 2 homework (49 items), plus 350 practice questions written in the style of IXL skills GG.2, GG.4, GG.8, GG.10, GG.12 and L.4 (Grade 8) and C.10 (Algebra 1), 50 per skill. Every question shows its source and original number. None of the sources include an answer key, so keys were derived mathematically and verified. ${t("saved")}`;
+      ? `<b>${TOTAL}</b> سؤالًا من 5 مصادر: التدريب الإضافي 1 (76 سؤالًا، 66 صفحة)، وورقة L3.3 تطبيقات المعادلات الخطية (10 أسئلة)، ومراجعة IXL رقم 2 (40 سؤالًا)، وواجب الربع الثاني (49 سؤالًا)، بالإضافة إلى 350 سؤال تدريب بأسلوب مهارات IXL ‏GG.2 وGG.4 وGG.8 وGG.10 وGG.12 وL.4 (الصف الثامن) وC.10 (الجبر 1)، 50 سؤالًا لكل مهارة. كل سؤال يحمل مصدره ورقمه الأصلي. لا تحتوي المصادر على مفتاح إجابات؛ لذا حُسبت الإجابات رياضيًا وتم التحقق منها. ${t("saved")}`
+      : `<b>${TOTAL}</b> questions from 5 sources: Quarter 1 Extra Practice 1 (76 items, 66 scanned pages), the L3.3 Applying Linear Equations worksheet (10 items), G8 IXL Quiz Review 2 (40 items) and the Quarter 2 homework (49 items), plus 350 practice questions written in the style of IXL skills GG.2, GG.4, GG.8, GG.10, GG.12 and L.4 (Grade 8) and C.10 (Algebra 1), 50 per skill. Every question shows its source and original number. None of the sources include an answer key, so keys were derived mathematically and verified. ${t("saved")}`;
     $("#flagList").innerHTML = flagged.map((q) => `<li><b>${esc(q.short)}</b> — ${q.flag}</li>`).join("");
   }
   const qOf = (u) => u.quarter || 1;
@@ -1219,23 +1234,25 @@ window.UNITS = [
 
   // ---------- QUIZ ----------
   let list = [];
-  function firstOpenIdx() { const i = list.findIndex((q) => !(S.ans[q.id] && S.ans[q.id].status)); return i < 0 ? 0 : i; }
+  let ANS = S.ans;   // answer store for the open quiz: lesson progress, or a saved test's own answers
+  function firstOpenIdx() { const i = list.findIndex((q) => !(ANS[q.id] && ANS[q.id].status)); return i < 0 ? 0 : i; }
   function openUnit(uid, fromRoute) {
-    if (uid === "all") { list = QS.filter((q) => !(S.ans[q.id] && S.ans[q.id].status) || S.ans[q.id].firstStatus === "wrong"); if (!list.length) list = QS.slice(); }
+    ANS = S.ans;
+    if (uid === "all") { list = QS.filter((q) => !(ANS[q.id] && ANS[q.id].status) || ANS[q.id].firstStatus === "wrong"); if (!list.length) list = QS.slice(); }
     else list = byUnit[uid];
-    cur = { unit: uid, idx: firstOpenIdx(), draft: null };
+    cur = { unit: uid, test: null, idx: firstOpenIdx(), draft: null };
     show("quiz"); renderQuiz(true);
   }
-  const reachable = (i) => i <= firstOpenIdx() || !!(S.ans[list[i].id] && S.ans[list[i].id].status);
+  const reachable = (i) => i <= firstOpenIdx() || !!(ANS[list[i].id] && ANS[list[i].id].status);
 
   function renderQuiz(anim) {
     const u = UNITS.find((x) => x.id === cur.unit);
-    $("#qUnit").textContent = u ? (S.lang === "ar" ? u.ar : u.title) : t("boss");
+    $("#qUnit").textContent = cur.test ? t("testName", cur.test.n) : u ? (S.lang === "ar" ? u.ar : u.title) : t("boss");
     $("#vidB").hidden = !(u && u.video); if (u && u.video) $("#vidB").onclick = () => playVideo(u.video);
-    const q = list[cur.idx], a = S.ans[q.id] || {}, done = !!a.status;
+    const q = list[cur.idx], a = ANS[q.id] || {}, done = !!a.status;
     if (malek && !done) malek.questionShown(q.id);
     $("#qCount").textContent = t("qOf", cur.idx + 1, list.length);
-    const m = metrics(list);
+    const m = metrics(list, ANS);
     $("#sCorrect").textContent = `${m.correct}/${m.answered}`;
     $("#sAcc").textContent = fmtAcc(m.acc);
     $("#sUn").textContent = m.unanswered;
@@ -1247,7 +1264,7 @@ window.UNITS = [
     // navigator
     const nav = $("#qNav"); nav.innerHTML = "";
     list.forEach((qq, i) => {
-      const s = S.ans[qq.id] && S.ans[qq.id].status;
+      const s = ANS[qq.id] && ANS[qq.id].status;
       const b = el("button", { class: `dot ${s || ""} ${i === cur.idx ? "cur" : ""}`, "aria-label": `${t("qOf", i + 1, list.length)}${s ? " · " + (s === "right" ? t("right") : t("wrong")) : ""}`, onclick: () => { cur.idx = i; cur.draft = null; renderQuiz(true); } }, String(i + 1));
       if (!reachable(i)) b.disabled = true;
       if (i === cur.idx) b.setAttribute("aria-current", "step");
@@ -1500,7 +1517,7 @@ window.UNITS = [
     box.innerHTML = h + `<div class="kbd plotcount">${status ? "" : live}</div>`;
   }
   function pick(q, i) {
-    const a = S.ans[q.id]; if (a && a.status) return;
+    const a = ANS[q.id]; if (a && a.status) return;
     if (q.type === "ms") { const d = Array.isArray(cur.draft) ? cur.draft.slice() : []; const k = d.indexOf(i); if (k >= 0) d.splice(k, 1); else d.push(i); cur.draft = d; }
     else cur.draft = i;
     document.querySelectorAll("#qCard .opt").forEach((b) => {
@@ -1512,7 +1529,7 @@ window.UNITS = [
   }
 
   function doCheck() {
-    const q = list[cur.idx]; const prev = S.ans[q.id] || {};
+    const q = list[cur.idx]; const prev = ANS[q.id] || {};
     if (prev.status) return;
     let resp = cur.draft;
     if (q.type === "num" || q.type === "eq" || q.type === "term") resp = ($("#inp") || {}).value || "";
@@ -1531,7 +1548,7 @@ window.UNITS = [
     else S.streak = 0;
     if (malek) g.status === "right" ? malek.correct() : malek.incorrect();
     a.xp = gain;
-    S.ans[q.id] = a; cur.draft = null; save();
+    ANS[q.id] = a; cur.draft = null; save();
     renderQuiz(false);
     const fb = $("#fb"); fillFeedback(fb, q, a, true);
     if (g.status === "wrong") { const c = $("#qCard"); c.classList.remove("shake"); void c.offsetWidth; c.classList.add("shake"); }
@@ -1551,15 +1568,16 @@ window.UNITS = [
     fb.innerHTML = `<div class="stamp" aria-hidden="true">${ok ? "✓" : "✗"}</div><div><h4>${ok ? t("right") : t("wrong")}</h4>${p}</div>${fresh && a.xp ? `<span class="xpfloat">+${a.xp} XP</span>` : ""}`;
   }
   function doNext() {
-    const q = list[cur.idx]; if (!(S.ans[q.id] && S.ans[q.id].status)) return;
-    const nextOpen = list.findIndex((x, i) => i > cur.idx && !(S.ans[x.id] && S.ans[x.id].status));
+    const q = list[cur.idx]; if (!(ANS[q.id] && ANS[q.id].status)) return;
+    const nextOpen = list.findIndex((x, i) => i > cur.idx && !(ANS[x.id] && ANS[x.id].status));
     if (cur.idx < list.length - 1) { cur.idx = cur.idx + 1; cur.draft = null; renderQuiz(true); return; }
     if (nextOpen >= 0) { cur.idx = nextOpen; renderQuiz(true); return; }
-    const before = list.findIndex((x) => !(S.ans[x.id] && S.ans[x.id].status));
+    const before = list.findIndex((x) => !(ANS[x.id] && ANS[x.id].status));
     if (before >= 0) { cur.idx = before; renderQuiz(true); return; } // never finish with unanswered items
     stationDone();
   }
   function stationDone() {
+    if (cur.test) return testDone();
     const m = metrics(list), st = cur.unit === "all" ? null : starsFor(m);
     if (cur.unit !== "all") { award("station"); if (m.acc === 100) award("perfect"); }
     const allM = metrics(QS); if (allM.unanswered === 0) award("all");
@@ -1583,10 +1601,84 @@ window.UNITS = [
     if ($("#modal").classList.contains("on") || $("#lightbox").classList.contains("on")) { if (e.key === "Escape") { closeModal(); closeZoom(); } return; }
     if (!$("#v-quiz").classList.contains("on")) return;
     const q = list[cur.idx]; if (!q) return;
-    const done = !!(S.ans[q.id] && S.ans[q.id].status);
+    const done = !!(ANS[q.id] && ANS[q.id].status);
     if (e.key === "Enter" && !e.target.closest("button")) { e.preventDefault(); done ? doNext() : doCheck(); }
     else if (!done && /^[1-4]$/.test(e.key) && (q.type === "mc" || q.type === "ms") && e.target.tagName !== "INPUT") { const i = +e.key - 1; const n = (q.options || q.imgOptions || q.tableOptions).length; if (i < n) pick(q, i); }
   });
+
+  // ---------- TEST MYSELF (saved in this browser, separate from lesson progress) ----------
+  if (!Array.isArray(S.tests)) S.tests = [];
+  const QBY = Object.fromEntries(QS.map((q) => [q.id, q]));
+  const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const testQs = (tt) => tt.qids.map((id) => QBY[id]).filter(Boolean);
+  function openTestSetup() {
+    const box = $("#modalBox");
+    box.innerHTML = `<h3 id="mTitle">${t("testT")}</h3><p>${t("testPick")}</p>
+      <div class="tsel">${[1, 2, 3, 4].filter((n) => qUnits(n).length).map((n) => `<fieldset><legend><label><input type="checkbox" data-qall="${n}"> ${t("quarter", n)}</label></legend>${qUnits(n).map((u) => `<label><input type="checkbox" data-u="${u.id}"> <b>${u.code}</b> ${esc(S.lang === "ar" ? u.ar : u.title)} <small>(${byUnit[u.id].length})</small></label>`).join("")}</fieldset>`).join("")}</div>
+      <div class="tnum"><label for="tN">${t("testN")}</label><input type="number" id="tN" class="inp sm" min="1" value="10" inputmode="numeric"><span class="kbd" id="tMax"></span></div>
+      <div class="hintline" id="tHint" aria-live="polite"></div>
+      <div class="row"><button class="btn ghost" id="tCancel">${t("cancel")}</button><button class="btn gold" id="tGo">${t("testStart")}</button></div>`;
+    openModal();
+    const chosen = () => [...box.querySelectorAll("[data-u]:checked")].map((c) => c.dataset.u);
+    const pool = () => chosen().reduce((s2, u) => s2 + byUnit[u].length, 0);
+    const upd = () => {
+      $("#tMax").textContent = t("testMax", pool());
+      box.querySelectorAll("[data-qall]").forEach((c) => { const us = qUnits(+c.dataset.qall).map((u) => box.querySelector(`[data-u="${u.id}"]`)); c.checked = us.every((x) => x.checked); c.indeterminate = !c.checked && us.some((x) => x.checked); });
+      $("#tHint").textContent = "";
+    };
+    box.querySelectorAll("[data-qall]").forEach((c) => c.addEventListener("change", () => { qUnits(+c.dataset.qall).forEach((u) => { box.querySelector(`[data-u="${u.id}"]`).checked = c.checked; }); upd(); }));
+    box.querySelectorAll("[data-u]").forEach((c) => c.addEventListener("change", upd));
+    upd();
+    $("#tCancel").onclick = closeModal;
+    $("#tGo").onclick = () => {
+      const us = chosen(), max = pool(), n = Number($("#tN").value);
+      if (!us.length) { $("#tHint").textContent = t("testNoLesson"); return; }
+      if (!Number.isInteger(n) || n < 1 || n > max) { $("#tHint").textContent = t("testBadN", max); return; }
+      // take questions in turn from each chosen lesson so every lesson is represented, then mix the order
+      const bags = us.map((u) => shuffle(byUnit[u].map((q) => q.id))), qids = [];
+      for (let k = 0; qids.length < n; k++) { const b = bags[k % bags.length]; if (b.length) qids.push(b.pop()); }
+      S.testSeq = (S.testSeq || 0) + 1;
+      const tt = { id: Date.now().toString(36), n: S.testSeq, at: Date.now(), units: us, qids: shuffle(qids), ans: {} };
+      S.tests.unshift(tt); if (S.tests.length > 30) S.tests.length = 30;   // keep the 30 newest
+      save(); closeModal(); go("test-" + tt.id);
+    };
+  }
+  function openTest(id) {
+    const tt = S.tests.find((x) => x.id === id);
+    if (!tt) { go("home"); return; }
+    ANS = tt.ans; list = testQs(tt);
+    cur = { unit: null, test: tt, idx: firstOpenIdx(), draft: null };
+    show("quiz"); renderQuiz(true);
+  }
+  function testDone() {
+    const tt = cur.test, m = metrics(list, ANS);
+    tt.done = true; save();
+    const box = $("#modalBox");
+    box.innerHTML = `<h3 id="mTitle">${t("testDoneT")}</h3><p>${t("resultLine", m.correct, m.total, fmtAcc(m.acc))}</p>
+      <div class="row"><button class="btn ghost" id="mMap">${t("backMap")}</button><button class="btn gold" id="mNew">${t("testAgain")}</button></div>`;
+    openModal();
+    $("#mMap").onclick = () => { closeModal(); go("home"); };
+    $("#mNew").onclick = () => { closeModal(); go("home"); setTimeout(openTestSetup, 50); };
+    confetti();
+  }
+  function renderTests() {
+    const box = $("#testsBox");
+    if (!S.tests.length) { box.hidden = true; return; }
+    box.hidden = false;
+    const codes = (tt) => tt.units.map((u) => (UNITS.find((x) => x.id === u) || {}).code).filter(Boolean).join(", ");
+    box.innerHTML = `<div class="secthead"><h2>${t("myTests")}</h2><p>${t("testNote")}</p></div><div class="tlist">${S.tests.map((tt) => {
+      const m = metrics(testQs(tt), tt.ans), fin = m.unanswered === 0;
+      return `<div class="trow"><div><b>${t("testName", tt.n)}</b> <span class="kbd">${new Date(tt.at).toLocaleDateString(S.lang === "ar" ? "ar-EG" : "en-GB")} · ${t("lessonsL")} ${codes(tt)}</span>
+        <div class="kbd">${m.answered}/${m.total} ${t("answered")} · ${t("score")} ${m.correct}/${m.total}${m.answered ? " · " + fmtAcc(m.acc) : ""}</div></div>
+        <span class="sp"></span><button class="btn sm" data-topen="${tt.id}">${fin ? t("review") : t("resume")} →</button><button class="btn ghost sm" data-tdel="${tt.id}" aria-label="${t("del")} ${t("testName", tt.n)}">${t("del")}</button></div>`;
+    }).join("")}</div>`;
+    box.querySelectorAll("[data-topen]").forEach((b) => b.addEventListener("click", () => go("test-" + b.dataset.topen)));
+    box.querySelectorAll("[data-tdel]").forEach((b) => b.addEventListener("click", () => {
+      if (!confirm(t("delTest"))) return;
+      S.tests = S.tests.filter((x) => x.id !== b.dataset.tdel); save(); renderTests();
+    }));
+  }
+  $("#testBtn").addEventListener("click", openTestSetup);
 
   // ---------- REPORT ----------
   function renderReport() {
